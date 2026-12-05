@@ -1,6 +1,7 @@
 #!/bin/bash
 
-source define
+SCRIPT_DIRECTORY="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+source "$SCRIPT_DIRECTORY/define"
 
 CURRENT_UPSTREAM_BRANCH=$(git rev-parse --abbrev-ref @{u} | cut -d/ -f2-)
 
